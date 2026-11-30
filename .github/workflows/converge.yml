@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-26.04, windows-2025]
-    # The 24.04 leg follows CI_RUNNER_SMALL (a 24.04 image on every provider);
-    # 26.04 and Windows are GitHub-hosted only.
-    runs-on: ${{ matrix.os == 'ubuntu-24.04' && vars.CI_RUNNER_SMALL || matrix.os }}
+    # The 26.04 leg follows CI_RUNNER_SMALL (a 26.04 image on every provider) and
+    # the 24.04 leg follows CI_RUNNER_SMALL_2404; either falls back to the
+    # GitHub-hosted image of its version. Windows is GitHub-hosted only.
+    runs-on: ${{ matrix.os == 'ubuntu-26.04' && (vars.CI_RUNNER_SMALL || 'ubuntu-26.04') || matrix.os == 'ubuntu-24.04' && (vars.CI_RUNNER_SMALL_2404 || 'ubuntu-24.04') || matrix.os }}
     defaults:
       run:
         shell: bash
